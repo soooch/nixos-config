@@ -2,7 +2,11 @@
 { config, pkgs, ... }:
 {
   # 1. Enable the service and the firewall
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    # https://wiki.nixos.org/wiki/Tailscale#No_internet_when_using_exit_node
+    useRoutingFeatures = "client";
+  };
   networking.nftables.enable = true;
   networking.firewall = {
     enable = true;
