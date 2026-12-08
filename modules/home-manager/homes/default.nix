@@ -25,7 +25,7 @@
   # store. This is home-manager's default from stateVersion 25.11 on; ours is
   # older. Both options assert they are on Darwin, hence the gate.
   targets.darwin.linkApps.enable = false;
-  targets.darwin.copyApps.enable = pkgs.stdenv.isDarwin;
+  targets.darwin.copyApps.enable = pkgs.stdenv.hostPlatform.isDarwin;
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
