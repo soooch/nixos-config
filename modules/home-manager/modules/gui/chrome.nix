@@ -3,7 +3,7 @@
   programs = {
     google-chrome = {
       # nixpkgs only packages Chrome for Linux; use the homebrew cask on Darwin.
-      enable = pkgs.stdenv.isLinux;
+      enable = pkgs.stdenv.hostPlatform.isLinux;
 
       # extensions not supported for proprietary google-chrome
       # extensions = [

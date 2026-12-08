@@ -43,7 +43,7 @@
       # Bazel
       buildifier
     ]
-    ++ lib.optionals stdenv.isLinux [
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
       # Utils
       wl-clipboard
 

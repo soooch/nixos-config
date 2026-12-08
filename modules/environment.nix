@@ -3,7 +3,7 @@
   # Packages in the system profile. To search: nix search nixpkgs wget
   environment.systemPackages =
     with pkgs;
-    lib.optionals stdenv.isLinux [ lm_sensors ]
+    lib.optionals stdenv.hostPlatform.isLinux [ lm_sensors ]
     ++ [
       nnn
       ripgrep

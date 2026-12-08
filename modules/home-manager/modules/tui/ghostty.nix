@@ -10,7 +10,7 @@
       # The upstream flake only builds on Linux; nixpkgs wraps the official
       # macOS app bundle as ghostty-bin.
       package =
-        if pkgs.stdenv.isDarwin then
+        if pkgs.stdenv.hostPlatform.isDarwin then
           pkgs.ghostty-bin
         else
           inputs.ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default;
